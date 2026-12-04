@@ -31,3 +31,6 @@ export const ContactFormSchema = z.object({
 });
 
 export type ContactFormData = z.infer<typeof ContactFormSchema>;
+
+// One message per field, as the form shows them.
+export type ContactFormErrors = Partial<Record<keyof ContactFormData, string>>;

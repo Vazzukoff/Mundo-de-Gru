@@ -1,21 +1,13 @@
 import type { ChangeEvent, FormEvent } from 'react';
+import type { ContactFormData, ContactFormErrors } from '@/schemas/schemas';
 import FormInput from '@/components/contacto/form-input';
 import FormTextarea from '@/components/contacto/text-area';
-import StatusMessage from '@/components/contacto/status-message';
-
-type ContactFormData = {
-  name: string;
-  phone: string;
-  email: string;
-  message: string;
-};
-
-type ContactFormErrors = Partial<Record<keyof ContactFormData, string>>;
+import StatusMessage, { type FormStatus } from '@/components/contacto/status-message';
 
 type ContactFormProps = {
   formData: ContactFormData;
   errors: ContactFormErrors;
-  status: 'idle' | 'success' | 'error' | string;
+  status: FormStatus;
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
   onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
 };

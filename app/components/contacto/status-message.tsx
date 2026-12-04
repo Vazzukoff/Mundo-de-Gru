@@ -1,5 +1,7 @@
+export type FormStatus = 'idle' | 'success' | 'error';
+
 type StatusMessageProps = {
-  status: 'idle' | 'success' | 'error' | string;
+  status: FormStatus;
 };
 
 export default function StatusMessage ({ status }: StatusMessageProps) {

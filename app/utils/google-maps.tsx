@@ -25,7 +25,7 @@ const GoogleMapsComponent: React.FC = () => {
         return;
       }
 
-      if (window.google && window.google.maps) {
+      if (window.google?.maps) {
         setIsLoaded(true);
         return;
       }
@@ -56,9 +56,12 @@ const GoogleMapsComponent: React.FC = () => {
 
   useEffect(() => {
     if (!isLoaded || !mapRef.current || mapInstanceRef.current) return;
+    // Defined once the script has loaded, which is what isLoaded says.
+    const maps = window.google?.maps;
+    if (!maps) return;
 
     try {
-      const mapInstance = new window.google.maps.Map(mapRef.current, {
+      const mapInstance = new maps.Map(mapRef.current, {
         center: NIDO_LOCATION,
         zoom: 16,
         mapTypeControl: false,
@@ -75,14 +78,14 @@ const GoogleMapsComponent: React.FC = () => {
       });
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const marker = new window.google.maps.Marker({
+      const marker = new maps.Marker({
         position: NIDO_LOCATION,
         map: mapInstance,
         title: 'Nido El Mundo de GRU',
-        animation: reduceMotion ? undefined : window.google.maps.Animation.DROP,
+        animation: reduceMotion ? undefined : maps.Animation.DROP,
       });
 
-      const infoWindow = new window.google.maps.InfoWindow({
+      const infoWindow = new maps.InfoWindow({
         content: `
           <div style="padding: 8px; max-width: 200px;">
             <h3 style="margin: 0 0 5px 0; color: #333; font-size: 16px;">Nido El Mundo de GRU</h3>
@@ -106,7 +109,7 @@ const GoogleMapsComponent: React.FC = () => {
     return () => {
       if (markerRef.current) {
         try {
-          window.google.maps.event.clearInstanceListeners(markerRef.current);
+          maps.event.clearInstanceListeners(markerRef.current);
           markerRef.current.setMap(null);
         } catch (e) {
           console.error('Error limpiando marcador:', e);
