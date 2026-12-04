@@ -74,7 +74,7 @@ export default function Hero() {
                        text-white font-bold text-base md:text-lg
                        rounded-xl shadow-2xl 
                        hover:shadow-cyan-500/50
-                       transform hover:-translate-y-1 hover:scale-105
+                       hover:-translate-y-1 hover:scale-105
                        transition-all duration-300"
           >
             <span>Agenda una visita</span>

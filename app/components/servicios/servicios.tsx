@@ -37,11 +37,11 @@ export default function ServiciosExtra() {
             </div>
 
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-2xl transform rotate-3 scale-105" role="presentation"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-2xl rotate-3 scale-105" role="presentation"></div>
               <Image
                 src="/images/servicios/guarderia/guarderia.JPG"
                 alt="Servicio de guardería del nido infantil con niños jugando y explorando en ambiente seguro"
-                className="relative w-full h-80 lg:h-96 rounded-2xl shadow-lg object-cover transform -rotate-1 hover:rotate-0 transition-transform duration-300"
+                className="relative w-full h-80 lg:h-96 rounded-2xl shadow-lg object-cover -rotate-1 hover:rotate-0 transition-transform duration-300"
                 width={800}
                 height={600}
                 sizes="(min-width: 1298px) calc(50vw - 73px), (min-width: 1024px) 576px, (min-width: 546px) calc(100vw - 66px), 480px"
@@ -58,11 +58,11 @@ export default function ServiciosExtra() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
             <div className="relative order-2 lg:order-1">
-              <div className="absolute inset-0 bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl transform -rotate-3 scale-105" role="presentation"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl -rotate-3 scale-105" role="presentation"></div>
               <Image
                 src="/images/servicios/comedor/comedor.JPG"
                 alt="Comedor nutritivo del nido infantil con alimentación balanceada supervisada por nutricionista"
-                className="relative w-full h-80 lg:h-96 rounded-2xl shadow-lg object-cover transform rotate-1 hover:rotate-0 transition-transform duration-300"
+                className="relative w-full h-80 lg:h-96 rounded-2xl shadow-lg object-cover rotate-1 hover:rotate-0 transition-transform duration-300"
                 width={800}
                 height={600}
                 sizes="(min-width: 1298px) calc(50vw - 73px), (min-width: 1024px) 576px, (min-width: 546px) calc(100vw - 66px), 480px"

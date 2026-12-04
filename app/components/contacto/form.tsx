@@ -82,7 +82,7 @@ export default function ContactForm({
             type="submit"
             className="w-full bg-gradient-to-r from-cyan-500 to-amber-400 hover:from-cyan-600 
                       hover:to-amber-500 text-white font-bold py-4 px-6 rounded-lg transition-all 
-                      duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                      duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
           >
             Enviar mensaje
           </button>

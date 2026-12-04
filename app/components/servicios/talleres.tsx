@@ -56,11 +56,11 @@ export default function Talleres() {
                 técnicas de comunicación y estrategias de apoyo emocional.
               </p>
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl transform rotate-1 scale-105" role="presentation"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl rotate-1 scale-105" role="presentation"></div>
                 <Image
                   src="/images/servicios/talleres/padres.jpg"
                   alt="Talleres para padres y abuelos del nido infantil sobre crianza y estimulación temprana"
-                  className="relative w-full h-48 rounded-xl shadow-md object-cover transform -rotate-0.5 group-hover:rotate-0 transition-transform duration-300"
+                  className="relative w-full h-48 rounded-xl shadow-md object-cover group-hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
                   sizes={IMAGE_SIZES}
@@ -92,11 +92,11 @@ export default function Talleres() {
                 estímulo temprano y manejo de conductas en nuestra guardería.
               </p>
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-xl transform -rotate-1 scale-105" role="presentation"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-xl -rotate-1 scale-105" role="presentation"></div>
                 <Image
                   src="/images/servicios/talleres/nanas.jpg"
                   alt="Talleres de capacitación para nanas en estimulación temprana y primeros auxilios"
-                  className="relative w-full h-48 rounded-xl shadow-md object-cover transform rotate-0.5 group-hover:rotate-0 transition-transform duration-300"
+                  className="relative w-full h-48 rounded-xl shadow-md object-cover group-hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
                   sizes={IMAGE_SIZES}
@@ -129,11 +129,11 @@ export default function Talleres() {
                 manejo de alergias alimentarias y creación de hábitos alimentarios positivos.
               </p>
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl transform rotate-1 scale-105" role="presentation"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl rotate-1 scale-105" role="presentation"></div>
                 <Image
                   src="/images/servicios/talleres/nutricion.jpg"
                   alt="Taller de nutrición infantil sobre alimentación saludable y loncheras nutritivas"
-                  className="relative w-full h-48 rounded-xl shadow-md object-cover transform -rotate-0.5 group-hover:rotate-0 transition-transform duration-300"
+                  className="relative w-full h-48 rounded-xl shadow-md object-cover group-hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
                   sizes={IMAGE_SIZES}
@@ -166,11 +166,11 @@ export default function Talleres() {
                 y creación de un ambiente hogareño que favorezca el desarrollo integral de los niños.
               </p>
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl transform -rotate-1 scale-105" role="presentation"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl -rotate-1 scale-105" role="presentation"></div>
                 <Image
                   src="/images/servicios/talleres/taller de familia.jpg"
                   alt="Taller proyecto de familia para fortalecer vínculos y comunicación familiar"
-                  className="relative w-full h-48 rounded-xl shadow-md object-cover transform rotate-0.5 group-hover:rotate-0 transition-transform duration-300"
+                  className="relative w-full h-48 rounded-xl shadow-md object-cover group-hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
                   sizes={IMAGE_SIZES}

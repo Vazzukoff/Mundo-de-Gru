@@ -1,4 +1,3 @@
-
 import type { ChangeEvent } from 'react';
 
 type FormInputProps = {
@@ -11,13 +10,13 @@ type FormInputProps = {
   error?: string;
 };
 
-export default function FormInput ({ label, id, type = "text", value, onChange, placeholder, error }: FormInputProps) {
-  const focusRingColors: Record<'name' | 'email' | 'phone', string> = {
-    name: 'focus:ring-cyan-500',
-    email: 'focus:ring-amber-400',
-    phone: 'focus:ring-cyan-500'
-  };
+const FOCUS_RING_COLORS: Record<FormInputProps['id'], string> = {
+  name: 'focus:ring-cyan-500',
+  email: 'focus:ring-amber-400',
+  phone: 'focus:ring-cyan-500'
+};
 
+export default function FormInput ({ label, id, type = "text", value, onChange, placeholder, error }: FormInputProps) {
   return (
     <div>
       <label className="block text-sm font-semibold text-gray-700 mb-2" htmlFor={id}>
@@ -30,7 +29,7 @@ export default function FormInput ({ label, id, type = "text", value, onChange, 
         onChange={onChange}
         placeholder={placeholder}
         className={`w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none 
-                  focus:ring-2 ${focusRingColors[id] || 'focus:ring-cyan-500'} focus:border-transparent transition-all 
+                  focus:ring-2 ${FOCUS_RING_COLORS[id]} focus:border-transparent transition-all 
                   shadow-sm hover:shadow-md font-medium`}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}

@@ -12,13 +12,15 @@ export const metadata = {
 
 const openSans = Open_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
+  weight: ["400", "600", "700"],
   display: "swap",
+  // globals.css sets the body font from this variable.
+  variable: "--font-open-sans",
 });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={openSans.className}>
+    <html lang="es" className={`${openSans.className} ${openSans.variable}`}>
       <body className="min-h-screen flex flex-col relative">
         <Header />
         <main className="flex-1 w-full m-0 p-0">{children}</main>

@@ -28,24 +28,24 @@ export default function Directora() {
 
         <article className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 lg:p-12 overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <Reveal variant="fromLeft" delay={500} className="relative order-1 lg:order-1">
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-100 to-amber-100 rounded-2xl transform rotate-3 scale-105" role="presentation"></div>
+            <Reveal variant="fromLeft" delay={500} className="relative order-1">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-100 to-amber-100 rounded-2xl rotate-3 scale-105" role="presentation"></div>
               <div className="relative">
                 <Image
                   src="/images/directora.JPG"
                   alt="Miss Gru - Directora fundadora del nido infantil El Mundo de Gru especializado en estimulación temprana"
-                  className="relative w-full h-96 lg:h-[500px] rounded-2xl shadow-lg object-cover transform -rotate-1 hover:rotate-0 transition-transform duration-300"
+                  className="relative w-full h-96 lg:h-[500px] rounded-2xl shadow-lg object-cover -rotate-1 hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
                   sizes="(min-width: 1024px) 750px, (min-width: 674px) calc(100vw - 98px), 576px"
                 />
-                <div className="absolute -bottom-4 -right-4 bg-cyan-500 text-white px-6 py-3 rounded-xl shadow-lg transform rotate-3">
+                <div className="absolute -bottom-4 -right-4 bg-cyan-500 text-white px-6 py-3 rounded-xl shadow-lg rotate-3">
                   <p className="font-bold text-lg">Directora Fundadora</p>
                 </div>
               </div>
             </Reveal>
             
-            <Reveal variant="fromRight" delay={700} className="space-y-6 order-2 lg:order-2">
+            <Reveal variant="fromRight" delay={700} className="space-y-6 order-2">
               <div>
                 <h3 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-2">
                   Miss Gru

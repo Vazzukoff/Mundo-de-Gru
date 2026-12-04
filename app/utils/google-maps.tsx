@@ -15,9 +15,11 @@ const GoogleMapsComponent: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    const loadGoogleMapsScript = async () => {
-      if (typeof window === 'undefined') return;
+    let script: HTMLScriptElement | null = null;
+    const onLoad = () => setIsLoaded(true);
+    const onError = () => console.error('Error cargando Google Maps');
 
+    const loadGoogleMapsScript = () => {
       if (!GOOGLE_MAPS_API_KEY) {
         console.error('Google Maps API key no configurada');
         return;
@@ -28,33 +30,28 @@ const GoogleMapsComponent: React.FC = () => {
         return;
       }
 
+      // An earlier mount may have added the script already: wait for that one.
       const existing = document.querySelector<HTMLScriptElement>('script[data-google-maps]');
-      if (existing) {
-        const windowWithGoogle = window as Window & { google?: { maps: typeof google.maps } };
-        if (windowWithGoogle.google && windowWithGoogle.google.maps) {
-          setIsLoaded(true);
-        } else {
-          existing.addEventListener('load', () => setIsLoaded(true));
-          existing.addEventListener('error', () => {
-            console.error('Error cargando Google Maps');
-          });
-        }
-        return;
+      script = existing ?? document.createElement('script');
+      script.addEventListener('load', onLoad);
+      script.addEventListener('error', onError);
+      if (!existing) {
+        // Only the base Maps JavaScript API: the page uses no extra library.
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}`;
+        script.async = true;
+        script.defer = true;
+        script.setAttribute('data-google-maps', 'true');
+        document.head.appendChild(script);
       }
-
-      const script = document.createElement('script');
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places`;
-      script.async = true;
-      script.defer = true;
-      script.setAttribute('data-google-maps', 'true');
-      script.onload = () => setIsLoaded(true);
-      script.onerror = () => {
-        console.error('Error cargando Google Maps');
-      };
-      document.head.appendChild(script);
     };
 
     loadGoogleMapsScript();
+
+    // Stop listening if the map unmounts before the script has loaded.
+    return () => {
+      script?.removeEventListener('load', onLoad);
+      script?.removeEventListener('error', onError);
+    };
   }, []);
 
   useEffect(() => {

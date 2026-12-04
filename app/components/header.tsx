@@ -5,7 +5,7 @@ import NavLinks from "./nav-links";
 export default function Header() {
   return (
     <header 
-      className="bg-white backdrop-blur-md shadow-md border-b border-gray-200 px-4 sm:px-6 pt-4 pb-0 sticky top-0 z-50"
+      className="bg-white shadow-md border-b border-gray-200 px-4 sm:px-6 pt-4 pb-0 sticky top-0 z-50"
       role="banner"
     >
       <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4">

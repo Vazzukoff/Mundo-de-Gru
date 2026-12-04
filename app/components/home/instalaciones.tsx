@@ -48,7 +48,7 @@ export default function Instalaciones() {
                 <Image
                   src="/images/instalaciones/aula.JPG"
                   alt="Aulas educativas del nido infantil equipadas para estimulación temprana con áreas de aprendizaje"
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   width={800}
                   height={600}
                   sizes={IMAGE_SIZES}
@@ -77,7 +77,7 @@ export default function Instalaciones() {
                 <Image
                   src="/images/instalaciones/patio.jpg"
                   alt="Patio seguro del nido infantil para juego libre y desarrollo motor"
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   width={800}
                   height={600}
                   sizes={IMAGE_SIZES}
@@ -107,7 +107,7 @@ export default function Instalaciones() {
                 <Image
                   src="/images/instalaciones/comedor.JPG"
                   alt="Comedor del nido infantil con alimentación nutritiva y ambiente acogedor"
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   width={800}
                   height={600}
                   sizes={IMAGE_SIZES}
@@ -137,7 +137,7 @@ export default function Instalaciones() {
                 <Image
                   src="/images/instalaciones/gimnasio.JPG"
                   alt="Gimnasio del nido con equipamiento para desarrollo motor y estimulación temprana"
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   width={800}
                   height={600}
                   sizes={IMAGE_SIZES}

@@ -1,19 +1,16 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, type JSX, type ReactNode } from "react";
 import { motion, MotionConfig, useMotionValue, useReducedMotion } from "framer-motion";
 import type { PanInfo } from "framer-motion";
-import React from "react";
-import type { JSX } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import Image from "next/image";
 
 export interface CarouselItem {
   title: string;
   id: number;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   image?: string;
-  description?: string;
 }
 
 export interface CarouselProps {
@@ -24,7 +21,6 @@ export interface CarouselProps {
   autoplayDelay?: number;
   pauseOnHover?: boolean;
   loop?: boolean;
-  round?: boolean;
 }
 
 const DRAG_BUFFER = 50;
@@ -40,7 +36,6 @@ export default function Carousel({
   autoplayDelay = 3000,
   pauseOnHover = false,
   loop = false,
-  round = false,
 }: CarouselProps): JSX.Element {
   const getContainerPadding = () => {
     if (typeof window === 'undefined') return 16;
@@ -142,6 +137,14 @@ export default function Carousel({
     prefersReducedMotion,
   ]);
 
+  // After the loop jumps back to the first slide, keep transitions instant
+  // for 50 ms so the jump is not animated.
+  useEffect(() => {
+    if (!isResetting) return;
+    const timer = setTimeout(() => setIsResetting(false), 50);
+    return () => clearTimeout(timer);
+  }, [isResetting]);
+
   const effectiveTransition = isResetting ? { duration: 0 } : SPRING_OPTIONS;
 
   const handleAnimationComplete = () => {
@@ -149,7 +152,6 @@ export default function Carousel({
       setIsResetting(true);
       x.set(0);
       setCurrentIndex(0);
-      setTimeout(() => setIsResetting(false), 50);
     }
   };
 
@@ -181,6 +183,10 @@ export default function Carousel({
     }
   };
 
+  // The slide on screen (the loop's trailing copy of the first one counts as the first).
+  const activeIndex = currentIndex % items.length;
+  const activeItem = items[activeIndex];
+
   const dragProps = loop
     ? {}
     : {
@@ -198,11 +204,7 @@ export default function Carousel({
         <div className="relative">
           <div
             ref={containerRef}
-            className={`relative overflow-hidden w-full ${
-              round
-                ? "rounded-full border border-white p-2 sm:p-4"
-                : "rounded-2xl bg-white shadow-lg border border-gray-100"
-            }`}
+            className="relative overflow-hidden w-full rounded-2xl bg-white shadow-lg border border-gray-100"
             style={{ height: `${dimensions.height}px` }}
           >
             <motion.div
@@ -215,20 +217,15 @@ export default function Carousel({
               transition={effectiveTransition}
               onAnimationComplete={handleAnimationComplete}
             >
+              {/* Slides never animate by themselves (only the track moves). */}
               {carouselItems.map((item, index) => (
-                <motion.div
+                <div
                   key={`${item.id}-${index}`}
-                  className={`relative shrink-0 ${
-                    round
-                      ? "items-center justify-center text-center bg-[#060010] border-0"
-                      : "bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-md"
-                  } transition-all duration-300`}
+                  className="relative shrink-0 bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-md transition-all duration-300"
                   style={{
                     width: itemWidth,
-                    height: round ? itemWidth : dimensions.height - containerPadding * 2,
-                    ...(round && { borderRadius: "50%" }),
+                    height: dimensions.height - containerPadding * 2,
                   }}
-                  transition={effectiveTransition}
                 >
                   {item.image && (
                     <div className="relative w-full h-full overflow-hidden">
@@ -242,7 +239,7 @@ export default function Carousel({
                       />
                     </div>
                   )}
-                </motion.div>
+                </div>
               ))}
             </motion.div>
           </div>
@@ -267,26 +264,20 @@ export default function Carousel({
 
         {/* Info del item */}
         <div className="mt-6 mb-4 px-4 text-center">
-          {items[currentIndex % items.length].icon && (
+          {activeItem.icon && (
             <div
               className="flex items-center justify-center h-[48px] w-[48px] sm:h-[56px] sm:w-[56px] md:h-[64px] md:w-[64px] rounded-full mb-4 mx-auto shadow-lg bg-gradient-to-br from-cyan-500 to-amber-400"
               aria-hidden="true"
             >
               <div className="text-white text-2xl sm:text-3xl">
-                {items[currentIndex % items.length].icon}
+                {activeItem.icon}
               </div>
             </div>
           )}
 
           <h3 className="font-bold text-xl sm:text-2xl md:text-3xl mb-3 text-gray-800">
-            {items[currentIndex % items.length].title}
+            {activeItem.title}
           </h3>
-
-          {items[currentIndex % items.length].description && (
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 font-medium leading-relaxed max-w-3xl mx-auto">
-              {items[currentIndex % items.length].description}
-            </p>
-          )}
         </div>
 
         {/* Indicadores */}
@@ -296,13 +287,13 @@ export default function Carousel({
               <motion.button
                 key={index}
                 aria-label={`Ir a la imagen ${index + 1}`}
-                aria-current={currentIndex % items.length === index ? "true" : undefined}
+                aria-current={activeIndex === index ? "true" : undefined}
                 className={`rounded-full transition-all duration-300 ${
-                  currentIndex % items.length === index
+                  activeIndex === index
                     ? "bg-gradient-to-r from-cyan-500 via-amber-400 to-orange-400 w-8 h-3"
                     : "bg-gray-300 hover:bg-gray-400 w-3 h-3"
                 }`}
-                animate={{ scale: currentIndex % items.length === index ? 1 : 0.9 }}
+                animate={{ scale: activeIndex === index ? 1 : 0.9 }}
                 onClick={() => setCurrentIndex(index)}
                 transition={{ duration: 0.3 }}
               />
