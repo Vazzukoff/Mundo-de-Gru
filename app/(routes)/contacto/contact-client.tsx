@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { ContactFormSchema } from "@/schemas/schemas";
 import ContactForm from "@/components/contacto/form";
@@ -21,6 +21,9 @@ export default function ContactoClient() {
   });
 
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  // Ignores repeated submits (double click, Enter + click) while a request is
+  // in flight, without changing the button's appearance.
+  const sendingRef = useRef(false);
   const [errors, setErrors] = useState<
     Partial<Record<keyof FormData, string>>
   >({});
@@ -33,6 +36,7 @@ export default function ContactoClient() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sendingRef.current) return;
     setErrors({});
     setStatus("idle");
 
@@ -48,8 +52,9 @@ export default function ContactoClient() {
       return;
     }
 
+    sendingRef.current = true;
     try {
-      const response = await fetch("/api/send-email", {
+      const response = await fetch("/api/mail", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(result.data),
@@ -61,6 +66,8 @@ export default function ContactoClient() {
       setFormData({ name: "", phone: "", email: "", message: "" });
     } catch {
       setStatus("error");
+    } finally {
+      sendingRef.current = false;
     }
   };
 
