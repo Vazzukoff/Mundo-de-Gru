@@ -4,6 +4,10 @@ import { FaUsers, FaHeart, FaAppleAlt, FaHome } from "react-icons/fa";
 import Image from "next/image";
 import { useEffect, useRef, useState } from 'react';
 
+// h-48 box with object-cover: on phones the image is height-bound (>= 384px wide).
+const IMAGE_SIZES =
+  "(min-width: 1024px) calc(50vw - 106px), (min-width: 640px) calc(100vw - 114px), (min-width: 384px) 100vw, 384px";
+
 export default function Talleres() {
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
@@ -139,7 +143,7 @@ export default function Talleres() {
                   className="relative w-full h-48 rounded-xl shadow-md object-cover transform -rotate-0.5 group-hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
-                  loading="eager"
+                  sizes={IMAGE_SIZES}
                 />
               </div>
               <div className="flex items-center gap-3 bg-orange-50 p-4 rounded-lg mt-6">
@@ -182,6 +186,7 @@ export default function Talleres() {
                   className="relative w-full h-48 rounded-xl shadow-md object-cover transform rotate-0.5 group-hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
+                  sizes={IMAGE_SIZES}
                   loading="lazy"
                 />
               </div>
@@ -225,6 +230,7 @@ export default function Talleres() {
                   className="relative w-full h-48 rounded-xl shadow-md object-cover transform -rotate-0.5 group-hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
+                  sizes={IMAGE_SIZES}
                   loading="lazy"
                 />
               </div>
@@ -268,6 +274,7 @@ export default function Talleres() {
                   className="relative w-full h-48 rounded-xl shadow-md object-cover transform rotate-0.5 group-hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
+                  sizes={IMAGE_SIZES}
                   loading="lazy"
                 />
               </div>

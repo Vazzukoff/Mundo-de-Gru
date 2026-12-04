@@ -3,6 +3,11 @@
 import Image from "next/image"
 import { useEffect, useRef, useState } from 'react';
 
+// Rendered width incl. the group-hover:scale-110 zoom; on phones the h-64 box
+// is height-bound (object-cover), so the image needs >= 256px * aspect ratio.
+const IMAGE_SIZES =
+  "(min-width: 1184px) 614px, (min-width: 980px) 55vw, (min-width: 768px) 502px, (min-width: 490px) calc(110vw - 37px), 502px";
+
 export default function Instalaciones() {
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
@@ -127,7 +132,7 @@ export default function Instalaciones() {
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                   width={800}
                   height={600}
-                  loading="eager"
+                  sizes={IMAGE_SIZES}
                 />
                 <div className="absolute top-4 left-4 bg-cyan-500 text-white px-4 py-2 rounded-lg shadow-lg z-20">
                   <p className="font-bold text-sm">Aulas Educativas</p>
@@ -163,6 +168,7 @@ export default function Instalaciones() {
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                   width={800}
                   height={600}
+                  sizes={IMAGE_SIZES}
                   loading="lazy"
                 />
                 <div className="absolute top-4 left-4 bg-orange-400 text-white px-4 py-2 rounded-lg shadow-lg z-20">
@@ -199,6 +205,7 @@ export default function Instalaciones() {
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                   width={800}
                   height={600}
+                  sizes={IMAGE_SIZES}
                   loading="lazy"
                 />
                 <div className="absolute top-4 left-4 bg-orange-400 text-white px-4 py-2 rounded-lg shadow-lg z-20">
@@ -235,6 +242,7 @@ export default function Instalaciones() {
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                   width={800}
                   height={600}
+                  sizes={IMAGE_SIZES}
                   loading="lazy"
                 />
                 <div className="absolute top-4 left-4 bg-amber-400 text-white px-4 py-2 rounded-lg shadow-lg z-20">

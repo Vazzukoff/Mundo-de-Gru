@@ -69,7 +69,9 @@ export default function ServiciosExtra() {
                 className="relative w-full h-80 lg:h-96 rounded-2xl shadow-lg object-cover transform -rotate-1 hover:rotate-0 transition-transform duration-300"
                 width={800}
                 height={600}
+                sizes="(min-width: 1298px) calc(50vw - 73px), (min-width: 1024px) 576px, (min-width: 546px) calc(100vw - 66px), 480px"
                 loading="eager"
+                fetchPriority="high"
               />
             </div>
           </div>
@@ -88,6 +90,7 @@ export default function ServiciosExtra() {
                 className="relative w-full h-80 lg:h-96 rounded-2xl shadow-lg object-cover transform rotate-1 hover:rotate-0 transition-transform duration-300"
                 width={800}
                 height={600}
+                sizes="(min-width: 1298px) calc(50vw - 73px), (min-width: 1024px) 576px, (min-width: 546px) calc(100vw - 66px), 480px"
                 loading="lazy"
               />
             </div>

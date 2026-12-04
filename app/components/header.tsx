@@ -52,7 +52,7 @@ export default function Header() {
               alt="Logo El Mundo de Gru - Nido Infantil y Guardería especializada en estimulación temprana"
               width={96}
               height={96}
-              priority
+              loading="eager"
             />
           </div>
         </Link>

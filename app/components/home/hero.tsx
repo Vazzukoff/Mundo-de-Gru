@@ -1,4 +1,10 @@
+import { preload } from "react-dom";
+
 export default function Hero() {
+  // The poster is the LCP element: fetch it from <head> with high priority
+  // instead of waiting for the <video> to be parsed.
+  preload("/portada.jpg", { as: "image", fetchPriority: "high" });
+
   return (
     <section
       className="relative w-full overflow-hidden"

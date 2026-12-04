@@ -232,7 +232,7 @@ export default function Carousel({
                       className="w-full h-full object-cover transition-transform duration-300"
                       width={dimensions.width}
                       height={dimensions.height}
-                      priority
+                      loading="eager"
                     />
                   </div>
                 )}

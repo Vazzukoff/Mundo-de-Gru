@@ -111,7 +111,7 @@ export default function Directora() {
                   className="relative w-full h-96 lg:h-[500px] rounded-2xl shadow-lg object-cover transform -rotate-1 hover:rotate-0 transition-transform duration-300"
                   width={800}
                   height={600}
-                  loading="eager"
+                  sizes="(min-width: 1024px) 750px, (min-width: 674px) calc(100vw - 98px), 576px"
                 />
                 <div className="absolute -bottom-4 -right-4 bg-cyan-500 text-white px-6 py-3 rounded-xl shadow-lg transform rotate-3">
                   <p className="font-bold text-lg">Directora Fundadora</p>
