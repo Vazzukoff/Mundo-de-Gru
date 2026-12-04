@@ -9,7 +9,7 @@ export default function Contacto() {
     <>
       {/* tus scripts JSON-LD … */}
 
-      <main className="bg-gray-50 min-h-screen py-12">
+      <div className="bg-gray-50 min-h-screen py-12">
         <div className="w-full px-4 sm:px-6">
           <Title />
           
@@ -25,7 +25,7 @@ export default function Contacto() {
             </section>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -12,7 +12,7 @@ export default function ContactInfo() {
       <ul className="space-y-6">
         <li className="flex items-start gap-4">
           <div className="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0">
-            <FaLocationDot className="text-white text-lg" />
+            <FaLocationDot className="text-white text-lg" aria-hidden="true" />
           </div>
           <div>
             <h3 className="font-semibold text-gray-800 mb-1">Dirección</h3>
@@ -28,7 +28,7 @@ export default function ContactInfo() {
         </li>
         <li className="flex items-start gap-4">
           <div className="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center flex-shrink-0">
-            <FaPhoneAlt className="text-white text-lg"/>
+            <FaPhoneAlt className="text-white text-lg" aria-hidden="true" />
           </div>
           <div>
             <h3 className="font-semibold text-gray-800 mb-1">WhatsApp</h3>
@@ -42,7 +42,7 @@ export default function ContactInfo() {
         </li>
         <li className="flex items-start gap-4">
           <div className="w-12 h-12 bg-orange-400 rounded-full flex items-center justify-center flex-shrink-0">
-            <MdOutlineMailOutline className="text-white text-lg"/>
+            <MdOutlineMailOutline className="text-white text-lg" aria-hidden="true" />
           </div>
           <div>
             <h3 className="font-semibold text-gray-800 mb-1">Email</h3>

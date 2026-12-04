@@ -250,23 +250,28 @@ export default function Carousel({
           {/* Controles */}
           <button
             onClick={handlePrevious}
+            aria-label="Imagen anterior"
             className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 sm:p-3 shadow-lg transition-all duration-300 hover:scale-110 z-10 cursor-pointer"
           >
-            <FaChevronLeft className="text-lg sm:text-xl md:text-2xl" />
+            <FaChevronLeft className="text-lg sm:text-xl md:text-2xl" aria-hidden="true" />
           </button>
 
           <button
             onClick={handleNext}
+            aria-label="Imagen siguiente"
             className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 sm:p-3 shadow-lg transition-all duration-300 hover:scale-110 z-10 cursor-pointer"
           >
-            <FaChevronRight className="text-lg sm:text-xl md:text-2xl" />
+            <FaChevronRight className="text-lg sm:text-xl md:text-2xl" aria-hidden="true" />
           </button>
         </div>
 
         {/* Info del item */}
         <div className="mt-6 mb-4 px-4 text-center">
           {items[currentIndex % items.length].icon && (
-            <div className="flex items-center justify-center h-[48px] w-[48px] sm:h-[56px] sm:w-[56px] md:h-[64px] md:w-[64px] rounded-full mb-4 mx-auto shadow-lg bg-gradient-to-br from-cyan-500 to-amber-400">
+            <div
+              className="flex items-center justify-center h-[48px] w-[48px] sm:h-[56px] sm:w-[56px] md:h-[64px] md:w-[64px] rounded-full mb-4 mx-auto shadow-lg bg-gradient-to-br from-cyan-500 to-amber-400"
+              aria-hidden="true"
+            >
               <div className="text-white text-2xl sm:text-3xl">
                 {items[currentIndex % items.length].icon}
               </div>
@@ -290,6 +295,8 @@ export default function Carousel({
             {items.map((_, index) => (
               <motion.button
                 key={index}
+                aria-label={`Ir a la imagen ${index + 1}`}
+                aria-current={currentIndex % items.length === index ? "true" : undefined}
                 className={`rounded-full transition-all duration-300 ${
                   currentIndex % items.length === index
                     ? "bg-gradient-to-r from-cyan-500 via-amber-400 to-orange-400 w-8 h-3"

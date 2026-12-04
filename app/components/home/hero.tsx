@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { preload } from "react-dom";
 
 export default function Hero() {
@@ -65,7 +66,7 @@ export default function Hero() {
 
         {/* Botón inferior */}
         <div className="pb-10 md:pb-14">
-          <a
+          <Link
             href="/contacto"
             className="group inline-flex items-center gap-2 md:gap-3 px-8 py-4 md:px-10 md:py-5 
                        bg-gradient-to-r from-cyan-500 to-amber-400
@@ -79,13 +80,14 @@ export default function Hero() {
             <span>Agenda una visita</span>
             <svg 
               className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform duration-300" 
+              aria-hidden="true"
               fill="none" 
               stroke="currentColor" 
               viewBox="0 0 24 24"
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

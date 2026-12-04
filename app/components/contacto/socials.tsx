@@ -15,7 +15,7 @@ export default function SocialMedia() {
             rel="noopener noreferrer"
             className="flex items-center gap-4 text-gray-600 hover:text-cyan-500 transition-colors group"
           >
-            <FaSquareInstagram className="text-2xl group-hover:scale-110 transition-transform"/>
+            <FaSquareInstagram className="text-2xl group-hover:scale-110 transition-transform" aria-hidden="true" />
             <span className="font-medium">Instagram</span>
           </a>
         </li>
@@ -26,7 +26,7 @@ export default function SocialMedia() {
             rel="noopener noreferrer"
             className="flex items-center gap-4 text-gray-600 hover:text-cyan-500 transition-colors group"
           >
-            <FaFacebook className="text-2xl group-hover:scale-110 transition-transform"/>
+            <FaFacebook className="text-2xl group-hover:scale-110 transition-transform" aria-hidden="true" />
             <span className="font-medium">Facebook</span>
           </a>
         </li>
@@ -37,7 +37,7 @@ export default function SocialMedia() {
             rel="noopener noreferrer"
             className="flex items-center gap-4 text-gray-600 hover:text-cyan-500 transition-colors group"
           >
-            <FaTiktok className="text-2xl group-hover:scale-110 transition-transform"/>
+            <FaTiktok className="text-2xl group-hover:scale-110 transition-transform" aria-hidden="true" />
             <span className="font-medium">TikTok</span>
           </a>
         </li>

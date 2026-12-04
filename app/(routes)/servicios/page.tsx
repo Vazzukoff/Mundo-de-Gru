@@ -204,11 +204,11 @@ export default function Servicios() {
         }}
       />
 
-      <main className="bg-gray-50 min-h-screen py-12 select-none">
+      <div className="bg-gray-50 min-h-screen py-12 select-none">
         <Title />
         <ServiciosExtra />
         <Talleres />
-      </main>
+      </div>
     </>
   );
 }
