@@ -4,13 +4,15 @@ import { useCallback, useState, type HTMLAttributes, type ReactNode } from "reac
 
 // Entrance animations: [classes before entering, classes after entering].
 // Only opacity and transforms change, so the layout never moves (no CLS).
+// The "before" classes are motion-safe: when the OS asks to reduce motion,
+// the element starts in its final state, so nothing moves when it enters.
 const VARIANTS = {
-  fromAbove: ["opacity-0 -translate-y-8", "opacity-100 translate-y-0"],
-  fromBelow: ["opacity-0 translate-y-8", "opacity-100 translate-y-0"],
-  fromFarBelow: ["opacity-0 translate-y-12", "opacity-100 translate-y-0"],
-  fromLeft: ["opacity-0 -translate-x-8", "opacity-100 translate-x-0"],
-  fromRight: ["opacity-0 translate-x-8", "opacity-100 translate-x-0"],
-  divider: ["opacity-0 scale-x-0", "opacity-100 scale-x-100"],
+  fromAbove: ["motion-safe:opacity-0 motion-safe:-translate-y-8", "opacity-100 translate-y-0"],
+  fromBelow: ["motion-safe:opacity-0 motion-safe:translate-y-8", "opacity-100 translate-y-0"],
+  fromFarBelow: ["motion-safe:opacity-0 motion-safe:translate-y-12", "opacity-100 translate-y-0"],
+  fromLeft: ["motion-safe:opacity-0 motion-safe:-translate-x-8", "opacity-100 translate-x-0"],
+  fromRight: ["motion-safe:opacity-0 motion-safe:translate-x-8", "opacity-100 translate-x-0"],
+  divider: ["motion-safe:opacity-0 motion-safe:scale-x-0", "opacity-100 scale-x-100"],
 } as const;
 
 // Same trigger the sections always used: as soon as the element reaches the

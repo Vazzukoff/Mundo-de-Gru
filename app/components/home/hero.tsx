@@ -24,8 +24,9 @@ export default function Hero() {
         playsInline
         poster="/portada.jpg"
       >
-        <source src="/video-portada.mp4" type="video/mp4" />
-        <source src="/video-portada.webm" type="video/webm" />
+        {/* With "reduce motion" no source matches: only the poster is shown (and nothing is downloaded). */}
+        <source src="/video-portada.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+        <source src="/video-portada.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)" />
       </video>
 
       {/* Overlay con gradiente más fuerte para móvil */}

@@ -77,11 +77,12 @@ const GoogleMapsComponent: React.FC = () => {
         ],
       });
 
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const marker = new window.google.maps.Marker({
         position: NIDO_LOCATION,
         map: mapInstance,
         title: 'Nido El Mundo de GRU',
-        animation: window.google.maps.Animation.DROP,
+        animation: reduceMotion ? undefined : window.google.maps.Animation.DROP,
       });
 
       const infoWindow = new window.google.maps.InfoWindow({
