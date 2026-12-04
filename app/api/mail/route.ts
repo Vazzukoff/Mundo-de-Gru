@@ -1,21 +1,38 @@
 import nodemailer from "nodemailer";
+import { ContactFormSchema } from "@/schemas/schemas";
+
+const errorResponse = (status: number) =>
+  Response.json({ error: "Error al enviar el correo" }, { status });
 
 export async function POST(req: Request) {
-  try {
-    const { name, email, phone, message } = await req.json();
+  const user = process.env.EMAIL_USER;
+  const pass = process.env.GOOGLE_APP_PASSWORD;
+  if (!user || !pass) {
+    console.error("Error enviando correo: faltan EMAIL_USER o GOOGLE_APP_PASSWORD");
+    return errorResponse(500);
+  }
 
+  // Never trust the client: validate again with the same schema the form uses.
+  const parsed = ContactFormSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) {
+    return errorResponse(400);
+  }
+  const { name, email, phone, message } = parsed.data;
+
+  try {
     const transporter = nodemailer.createTransport({
       service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.GOOGLE_APP_PASSWORD,
-      },
+      auth: { user, pass },
     });
 
     await transporter.sendMail({
-      from: email,
-      to: process.env.EMAIL_USER,
-      subject: `Mensaje de ${name}`,
+      // Gmail only sends as the authenticated account; the visitor goes in
+      // Reply-To so that "Reply" answers them directly.
+      from: user,
+      replyTo: email,
+      to: user,
+      // Only header built from free text: drop line breaks (header injection).
+      subject: `Mensaje de ${name.replace(/[\r\n]+/g, " ")}`,
       text: `
 Nuevo mensaje desde el formulario de contacto:
 
@@ -31,9 +48,6 @@ ${message}
     return Response.json({ success: true }, { status: 200 });
   } catch (error) {
     console.error("Error enviando correo:", error);
-    return Response.json(
-      { error: "Error al enviar el correo" },
-      { status: 500 }
-    );
+    return errorResponse(500);
   }
 }
