@@ -1,31 +1,33 @@
-import { z } from 'zod';
+// zod/mini: same validation engine and messages as classic zod, with
+// tree-shakable functions instead of methods (much smaller client bundle).
+import * as z from 'zod/mini';
 
 export const ContactFormSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, 'El nombre es obligatorio')
-    .max(50, 'El nombre no puede exceder los 50 caracteres'),
+  name: z.string().check(
+    z.trim(),
+    z.minLength(1, 'El nombre es obligatorio'),
+    z.maxLength(50, 'El nombre no puede exceder los 50 caracteres'),
+  ),
 
-  phone: z
-    .string()
-    .trim()
-    .min(1, 'El número de teléfono es obligatorio')
-    .regex(/^[0-9+\-\s]+$/, 'El teléfono contiene caracteres inválidos')
-    .max(20, 'El teléfono no puede exceder los 20 caracteres'),
+  phone: z.string().check(
+    z.trim(),
+    z.minLength(1, 'El número de teléfono es obligatorio'),
+    z.regex(/^[0-9+\-\s]+$/, 'El teléfono contiene caracteres inválidos'),
+    z.maxLength(20, 'El teléfono no puede exceder los 20 caracteres'),
+  ),
 
-  email: z
-    .string()
-    .trim()
-    .min(1, 'El correo electrónico es obligatorio')
-    .email('Correo electrónico inválido')
-    .max(50, 'El correo electrónico no puede exceder los 50 caracteres'),
+  email: z.string().check(
+    z.trim(),
+    z.minLength(1, 'El correo electrónico es obligatorio'),
+    z.email('Correo electrónico inválido'),
+    z.maxLength(50, 'El correo electrónico no puede exceder los 50 caracteres'),
+  ),
 
-  message: z
-    .string()
-    .trim()
-    .min(1, 'El mensaje es obligatorio')
-    .max(500, 'El mensaje no puede exceder los 500 caracteres'),
+  message: z.string().check(
+    z.trim(),
+    z.minLength(1, 'El mensaje es obligatorio'),
+    z.maxLength(500, 'El mensaje no puede exceder los 500 caracteres'),
+  ),
 });
 
 export type ContactFormData = z.infer<typeof ContactFormSchema>;
