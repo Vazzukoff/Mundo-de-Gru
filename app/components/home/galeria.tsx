@@ -1,12 +1,7 @@
-"use client";
-
 import { FaChild, FaPaintBrush, FaBookOpen, FaChalkboardTeacher } from "react-icons/fa";
 import type { CarouselItem } from "@/utils/carousel";
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-
-// Cargar Carousel solo en cliente (IMPORTANTE)
-const Carousel = dynamic(() => import("@/utils/carousel"), { ssr: false });
+import Reveal from "@/utils/reveal";
+import GaleriaCarousel from "./galeria-carousel";
 
 const galleryItems: CarouselItem[] = [
   {
@@ -36,103 +31,52 @@ const galleryItems: CarouselItem[] = [
 ];
 
 export default function Galeria() {
-  const sectionRef = useRef(null);
-  const headerRef = useRef(null);
-  const dividerRef = useRef(null);
-  const descriptionRef = useRef(null);
-  const carouselRef = useRef(null);
-
-  const [isVisible, setIsVisible] = useState({
-    header: false,
-    divider: false,
-    description: false,
-    carousel: false,
-  });
-
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: "0px 0px -50px 0px",
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        if (entry.target === headerRef.current) {
-          setTimeout(() => setIsVisible((p) => ({ ...p, header: true })), 100);
-        }
-
-        if (entry.target === dividerRef.current) {
-          setTimeout(() => setIsVisible((p) => ({ ...p, divider: true })), 300);
-        }
-
-        if (entry.target === descriptionRef.current) {
-          setTimeout(() => setIsVisible((p) => ({ ...p, description: true })), 500);
-        }
-
-        if (entry.target === carouselRef.current) {
-          setTimeout(() => setIsVisible((p) => ({ ...p, carousel: true })), 700);
-        }
-      });
-    }, observerOptions);
-
-    [headerRef, dividerRef, descriptionRef, carouselRef].forEach((ref) => {
-      if (ref.current) observer.observe(ref.current);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       className="bg-white py-16 px-4"
       aria-labelledby="galeria-heading"
     >
       <div className="max-w-6xl mx-auto">
         {/* HEADER */}
         <header className="text-center mb-12">
-          <h2
-            ref={headerRef}
+          <Reveal
+            as="h2"
             id="galeria-heading"
-            className={`font-bold text-4xl sm:text-5xl text-gray-800 mb-6 transition-all duration-700 ${
-              isVisible.header ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-8"
-            }`}
+            variant="fromAbove"
+            delay={100}
+            className="font-bold text-4xl sm:text-5xl text-gray-800 mb-6"
           >
             Galería
-          </h2>
+          </Reveal>
 
-          <div
-            ref={dividerRef}
-            className={`w-24 h-1 bg-gradient-to-r from-cyan-500 via-amber-400 to-orange-400 mx-auto rounded-full mb-8 transition-all duration-700 ${
-              isVisible.divider ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"
-            }`}
+          <Reveal
+            variant="divider"
+            delay={300}
+            className="w-24 h-1 bg-gradient-to-r from-cyan-500 via-amber-400 to-orange-400 mx-auto rounded-full mb-8"
             role="presentation"
-          ></div>
+          />
 
-          <p
-            ref={descriptionRef}
-            className={`text-lg text-gray-600 font-medium max-w-2xl mx-auto transition-all duration-700 ${
-              isVisible.description ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
+          <Reveal
+            as="p"
+            variant="fromBelow"
+            delay={500}
+            className="text-lg text-gray-600 font-medium max-w-2xl mx-auto"
           >
             Conoce nuestras instalaciones de guardería, espacios de estimulación
             temprana y el ambiente de aprendizaje que ofrecemos en nuestro nido
-          </p>
+          </Reveal>
         </header>
 
         {/* CAROUSEL */}
         <div className="flex justify-center items-center">
-          <div
-            ref={carouselRef}
-            className={`bg-gray-50 rounded-2xl p-2 sm:p-4 md:p-8 shadow-lg border border-gray-100 w-full max-w-5xl transition-all duration-700 ${
-              isVisible.carousel ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-            }`}
+          <Reveal
+            variant="fromFarBelow"
+            delay={700}
+            className="bg-gray-50 rounded-2xl p-2 sm:p-4 md:p-8 shadow-lg border border-gray-100 w-full max-w-5xl"
             role="region"
             aria-label="Carrusel de imágenes del nido infantil"
           >
-            <Carousel
+            <GaleriaCarousel
               items={galleryItems}
               baseWidth={1000}
               baseHeight={400}
@@ -141,7 +85,7 @@ export default function Galeria() {
               pauseOnHover={true}
               loop={true}
             />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
