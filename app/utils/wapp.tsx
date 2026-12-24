@@ -6,13 +6,14 @@ export default function Wapp () {
       href="http://wa.me/51968275363"
       target="_blank"
       rel="noopener noreferrer"
+      className="fixed right-4 bottom-4 z-50 rounded-full shadow-[0_8px_24px_rgb(43_26_82/0.22)] transition-[scale] duration-300 ease-soft hover:scale-106 active:scale-97 md:right-8 md:bottom-8"
     >
       <Image
         src="/assets/wapp.png"
         alt="WhatsApp Icon"
-        className="fixed bottom-12 right-12 w-21 h-20 rounded-full shadow-lg transition-transform hover:scale-110 z-50 hover:shadow-2xl hover:rotate-12 duration-300"
-        width={80}
-        height={80}
+        className="size-14 rounded-full md:size-15"
+        width={60}
+        height={60}
         loading="eager"
       />
     </a>

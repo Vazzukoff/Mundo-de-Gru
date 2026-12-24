@@ -8,17 +8,15 @@ import { FaTiktok, FaFacebook } from "react-icons/fa";
 export default function Footer() {
   return (
     <footer 
-      className="bg-white border-t border-gray-100 shadow-lg mt-8"
+      className="border-t border-ink/10 bg-white px-4"
       role="contentinfo"
     >
-      <div className="h-0.5 bg-gradient-to-r from-cyan-500 via-amber-400 to-orange-400" role="presentation"></div>
-      
-      <div className="py-8 px-4 sm:px-6">
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="mx-auto max-w-6xl pt-14 pb-24 md:pt-16 md:pb-12">
+        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           
           {/* Redes Sociales */}
-          <div className="text-center md:text-left">
-            <h3 className="font-bold text-lg text-gray-800 mb-4 pb-2 border-b-2 border-cyan-500 inline-block">
+          <div>
+            <h3 className="mb-5 font-bold text-ink">
               Síguenos en Redes Sociales
             </h3>
             <ul className="space-y-3">
@@ -28,10 +26,10 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Síguenos en Instagram - Nido Infantil El Mundo de Gru"
-                  className="flex items-center gap-3 text-gray-600 hover:text-cyan-500 transition-colors duration-300 justify-center md:justify-start group"
+                  className="group inline-flex items-center gap-3 text-ink-soft"
                 >
-                  <FaSquareInstagram className="text-xl group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
-                  <span className="font-medium">Instagram</span>
+                  <FaSquareInstagram className="text-xl text-ink" aria-hidden="true" />
+                  <span className="link-line">Instagram</span>
                 </a>
               </li>
               <li>
@@ -40,10 +38,10 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Visita nuestra página de Facebook - Guardería El Mundo de Gru"
-                  className="flex items-center gap-3 text-gray-600 hover:text-cyan-500 transition-colors duration-300 justify-center md:justify-start group"
+                  className="group inline-flex items-center gap-3 text-ink-soft"
                 >
-                  <FaFacebook className="text-xl group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
-                  <span className="font-medium">Facebook</span>
+                  <FaFacebook className="text-xl text-ink" aria-hidden="true" />
+                  <span className="link-line">Facebook</span>
                 </a>
               </li>
               <li>
@@ -52,10 +50,10 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Míranos en TikTok - Nido Infantil El Mundo de Gru"
-                  className="flex items-center gap-3 text-gray-600 hover:text-cyan-500 transition-colors duration-300 justify-center md:justify-start group"
+                  className="group inline-flex items-center gap-3 text-ink-soft"
                 >
-                  <FaTiktok className="text-xl group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
-                  <span className="font-medium">TikTok</span>
+                  <FaTiktok className="text-xl text-ink" aria-hidden="true" />
+                  <span className="link-line">TikTok</span>
                 </a>
               </li>
             </ul>
@@ -63,13 +61,12 @@ export default function Footer() {
 
           {/* Navegación */}
           <nav 
-            className="text-center"
             aria-label="Navegación del pie de página"
           >
-            <h3 className="font-bold text-lg text-gray-800 mb-4 pb-2 border-b-2 border-amber-400 inline-block">
+            <h3 className="mb-5 font-bold text-ink">
               <Link 
                 href="/" 
-                className="hover:text-amber-500 transition-colors duration-300"
+                className="link-line [--line-color:var(--color-block-r)]"
                 aria-label="El Mundo de Gru - Nido Infantil"
               >
                 El mundo de Gru
@@ -79,7 +76,7 @@ export default function Footer() {
               <li>
                 <Link 
                   href="/" 
-                  className="text-gray-600 hover:text-cyan-500 transition-colors duration-300 font-medium"
+                  className="link-line text-ink-soft"
                   aria-label="Ir a la página de inicio"
                 >
                   Inicio
@@ -88,7 +85,7 @@ export default function Footer() {
               <li>
                 <Link 
                   href="/servicios" 
-                  className="text-gray-600 hover:text-amber-500 transition-colors duration-300 font-medium"
+                  className="link-line text-ink-soft [--line-color:var(--color-block-r)]"
                   aria-label="Ver servicios de guardería y estimulación temprana"
                 >
                   Servicios
@@ -97,7 +94,7 @@ export default function Footer() {
               <li>
                 <Link 
                   href="/contacto" 
-                  className="text-gray-600 hover:text-orange-500 transition-colors duration-300 font-medium"
+                  className="link-line text-ink-soft [--line-color:var(--color-block-u)]"
                   aria-label="Contactar con el nido infantil"
                 >
                   Contacto
@@ -107,8 +104,8 @@ export default function Footer() {
           </nav>
   
           {/* Información de Contacto */}
-          <address className="text-center md:text-right not-italic">
-            <h3 className="font-bold text-lg text-gray-800 mb-4 pb-2 border-b-2 border-orange-400 inline-block">
+          <address className="not-italic">
+            <h3 className="mb-5 font-bold text-ink">
               Contáctanos
             </h3>
             <ul className="space-y-3">
@@ -118,10 +115,10 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Llámanos al teléfono +51 968 275 363"
-                  className="flex items-center gap-3 text-gray-600 hover:text-orange-500 transition-colors duration-300 justify-center md:justify-end group"
+                  className="group inline-flex items-center gap-3 text-ink-soft [--line-color:var(--color-block-u)]"
                 >
-                  <FaPhoneAlt className="text-lg group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
-                  <span className="font-medium">+51 968 275 363</span>
+                  <FaPhoneAlt className="text-lg text-ink" aria-hidden="true" />
+                  <span className="link-line">+51 968 275 363</span>
                 </a>
               </li>
               <li>
@@ -130,20 +127,20 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Ubicación del nido infantil: Jirón Trujillo 370, Magdalena del Mar, Lima"
-                  className="flex items-center gap-3 text-gray-600 hover:text-orange-500 transition-colors duration-300 justify-center md:justify-end group"
+                  className="group inline-flex items-center gap-3 text-ink-soft [--line-color:var(--color-block-u)]"
                 >
-                  <FaLocationDot className="text-lg group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
-                  <span className="font-medium">Jirón Trujillo 370, Magdalena del Mar</span>
+                  <FaLocationDot className="text-lg text-ink" aria-hidden="true" />
+                  <span className="link-line">Jirón Trujillo 370, Magdalena del Mar</span>
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:nidoelmundodegru@gmail.com"
                   aria-label="Envíanos un correo a nidoelmundodegru@gmail.com"
-                  className="flex items-center gap-3 text-gray-600 hover:text-orange-500 transition-colors duration-300 justify-center md:justify-end group"
+                  className="group inline-flex items-center gap-3 text-ink-soft [--line-color:var(--color-block-u)]"
                 >
-                  <MdOutlineMailOutline className="text-lg group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
-                  <span className="font-medium">nidoelmundodegru@gmail.com</span>
+                  <MdOutlineMailOutline className="text-lg text-ink" aria-hidden="true" />
+                  <span className="link-line">nidoelmundodegru@gmail.com</span>
                 </a>
               </li>
             </ul>
@@ -151,15 +148,13 @@ export default function Footer() {
         </div>
 
         {/* Copyright y descripción SEO */}
-        <div className="mt-8 pt-6 border-t border-gray-100">
-          <div className="text-center mb-4">
-            <p className="text-gray-600 text-sm font-medium max-w-3xl mx-auto leading-relaxed">
-              <strong>El Mundo de Gru</strong> - Nido infantil y guardería especializada en estimulación temprana 
+        <div className="mt-12 border-t border-ink/10 pt-8">
+          <p className="max-w-3xl text-sm leading-relaxed text-pretty text-ink-soft">
+              <strong className="text-ink">El Mundo de Gru</strong> - Nido infantil y guardería especializada en estimulación temprana 
               ubicada en Magdalena del Mar, Lima. Ofrecemos educación inicial de calidad con programas 
               personalizados para el desarrollo integral de niños de 0 a 5 años.
-            </p>
-          </div>
-          <p className="text-gray-500 text-sm font-medium text-center">
+          </p>
+          <p className="mt-4 text-sm text-ink-soft">
             © 2025 El mundo de Gru - Nido Infantil. Todos los derechos reservados.
           </p>
         </div>
