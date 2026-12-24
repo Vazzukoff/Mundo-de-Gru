@@ -4,14 +4,14 @@ import PosterPreload from "./poster-preload";
 export default function Hero() {
   return (
     <section
-      className="relative w-full overflow-hidden rounded-b-[1.75rem] md:rounded-b-[2.5rem]"
+      className="relative w-full overflow-hidden"
       aria-labelledby="hero-heading"
     >
       <PosterPreload href="/portada.jpg" />
 
       {/* Video de fondo */}
       <video
-        className="block h-[84svh] min-h-[34rem] w-full object-cover md:h-[94svh]"
+        className="block h-svh min-h-[34rem] w-full object-cover"
         autoPlay
         loop
         muted
@@ -25,7 +25,7 @@ export default function Hero() {
 
       {/* Contenido principal. El velo de tinta es su propio fondo: mide lo mismo que
           el texto en cualquier pantalla, así que siempre se lee y la imagen queda limpia. */}
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center bg-linear-to-t from-[#1b1037]/90 via-[#1b1037]/65 via-62% to-transparent px-4 pt-40 pb-14 text-center text-white md:pb-20">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center bg-linear-to-t from-[#1b1037]/90 via-[#1b1037]/65 via-62% to-transparent px-4 pt-40 pb-24 text-center text-white md:pb-20">
         {/* Badge decorativo */}
         <p className="animate-rise -rotate-2 rounded-lg bg-block-g px-3.5 py-1.5 text-sm font-semibold text-ink md:text-base">
           ¡Bienvenidos!
