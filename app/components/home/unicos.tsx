@@ -10,7 +10,7 @@ const REASONS = [
     color: "g",
     icon: <MdFamilyRestroom className="text-2xl" />,
     title: "Guardería con enfoque familiar",
-    text: "En El mundo de Gru, nuestro nido aspira a forjar una estrecha relación no solo con los pequeños sino también con las familias para contribuir con la formación integral, creando una comunidad comprometida con el desarrollo de cada niño.",
+    text: "En El mundo de Gru construimos una relación cercana tanto con los niños como con sus familias. Juntos formamos una comunidad comprometida con el desarrollo integral de cada pequeño.",
   },
   {
     color: "r",

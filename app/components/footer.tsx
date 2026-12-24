@@ -155,7 +155,7 @@ export default function Footer() {
               personalizados para el desarrollo integral de niños de 0 a 5 años.
           </p>
           <p className="mt-4 text-sm text-ink-soft">
-            © 2025 El mundo de Gru - Nido Infantil. Todos los derechos reservados.
+            © 2027 El mundo de Gru - Nido Infantil. Todos los derechos reservados.
           </p>
         </div>
       </div>
