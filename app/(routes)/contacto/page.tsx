@@ -6,12 +6,12 @@ import ContactoClient from './contact-client';
 
 export default function Contacto() {
   return (
-    <div className="bg-gray-50 min-h-screen py-12">
-      <div className="w-full px-4 sm:px-6">
+    <div className="min-h-screen bg-mist px-4 pt-[calc(var(--header-height)+5rem)] pb-20 md:pt-[calc(var(--header-height)+5.5rem)] md:pb-28">
+      <div className="mx-auto max-w-6xl">
         <Title />
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <aside className="space-y-8">
+
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
+          <aside className="space-y-6 lg:space-y-8">
             <ContactInfo />
             <MapSection />
             <SocialMedia />

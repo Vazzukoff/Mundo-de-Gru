@@ -117,7 +117,7 @@ export default function Home() {
         }}
       />
 
-      <div className="bg-gray-50 min-h-screen select-none">
+      <div className="bg-mist min-h-screen select-none">
         <Hero />
         <QuienesSomos />
         <Instalaciones />

@@ -1,47 +1,52 @@
 import Link from "next/link";
 import Image from "next/image";
+import HeaderFrame from "./header-frame";
 import NavLinks from "./nav-links";
 
+/**
+ * Floating bar with the logo hanging from it on a tab. Once the page scrolls,
+ * HeaderFrame sets data-scrolled: the bar docks to the top edge, the tab folds
+ * behind it and the logo shrinks to fit. Only transforms and opacity change,
+ * so the page never moves.
+ */
 export default function Header() {
   return (
-    <header 
-      className="bg-white shadow-md border-b border-gray-200 px-4 sm:px-6 pt-4 pb-0 sticky top-0 z-50"
-      role="banner"
-    >
-      <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4">
-        {/* Logo */}
-        <Link 
-          href="/" 
-          className="flex justify-center sm:justify-start group"
-          aria-label="El Mundo de Gru - Nido Infantil - Ir al inicio"
-        >
-          <div className="relative">
+    <HeaderFrame className="group/header pointer-events-none sticky top-0 z-50 h-(--header-height) px-3 pt-(--header-gap) sm:px-4">
+      <div className="pointer-events-auto relative mx-auto h-(--header-bar) max-w-6xl drop-shadow-[0_8px_18px_rgb(43_26_82/0.12)] transition-[translate] duration-500 ease-soft group-data-scrolled/header:-translate-y-(--header-gap)">
+        {/* Tab: it starts halfway down the bar, so the bar keeps its own corners
+            when the tab folds; ::after rounds the inner corner where they meet. */}
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 left-0 h-18 w-24 origin-top rounded-b-3xl bg-white transition-[scale] duration-500 ease-soft after:absolute after:top-[calc(var(--header-bar)/2)] after:left-full after:size-4 after:bg-[radial-gradient(circle_at_100%_100%,transparent_15.5px,white_16px)] group-data-scrolled/header:scale-y-[0.1] md:h-22 md:w-32"
+        />
+        <div aria-hidden="true" className="absolute inset-0 rounded-[1.25rem] bg-white" />
+        {/* Squares the top corners while the bar is docked */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1/2 bg-white opacity-0 transition-opacity duration-300 ease-soft group-data-scrolled/header:opacity-100"
+        />
+
+        <div className="relative flex h-full items-center justify-between pr-2 md:pr-3">
+          <Link
+            href="/"
+            aria-label="El Mundo de Gru - Nido Infantil - Ir al inicio"
+            className="absolute top-2 left-2.5 origin-top-left rounded-lg transition-[scale] duration-500 ease-soft group-data-scrolled/header:scale-[0.53] md:left-3.5"
+          >
             <Image
-              className="h-20 sm:h-24 w-auto object-contain mx-auto sm:mx-0 transition-all duration-300"
-              src="/assets/logo.jpg"
+              className="h-[clamp(4rem,21vw,4.75rem)] w-auto md:h-25"
+              src="/assets/logo-header.jpg"
               alt="Logo El Mundo de Gru - Nido Infantil y Guardería especializada en estimulación temprana"
-              width={96}
-              height={96}
+              width={103}
+              height={100}
               loading="eager"
             />
-          </div>
-        </Link>
+          </Link>
 
-        {/* Navegación */}
-        <nav 
-          className="mt-4 sm:mt-0 flex flex-wrap justify-center sm:justify-end gap-2 text-sm sm:text-base font-medium"
-          aria-label="Navegación principal"
-        >
-          <NavLinks />
-        </nav>
+          <nav aria-label="Navegación principal" className="relative ml-auto grid grid-cols-3">
+            <NavLinks />
+          </nav>
+        </div>
       </div>
-
-      {/* Línea inferior decorativa */}
-      <div 
-        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-300 via-amber-300 to-orange-300 opacity-70"
-        role="presentation"
-        aria-hidden="true"
-      ></div>
-    </header>
+    </HeaderFrame>
   );
 }

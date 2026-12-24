@@ -204,10 +204,12 @@ export default function Servicios() {
         }}
       />
 
-      <div className="bg-gray-50 min-h-screen py-12 select-none">
-        <Title />
-        <ServiciosExtra />
-        <Talleres />
+      <div className="min-h-screen bg-mist px-4 pt-[calc(var(--header-height)+5rem)] pb-20 md:pt-[calc(var(--header-height)+5.5rem)] md:pb-28 select-none">
+        <div className="mx-auto max-w-6xl">
+          <Title />
+          <ServiciosExtra />
+          <Talleres />
+        </div>
       </div>
     </>
   );

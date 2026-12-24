@@ -2,7 +2,20 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #2b1a52;
+
+  /* Space the floating header takes at the top of every page (margin + bar).
+     <main> slides under it, so each page adds this to its own top padding. */
+  --header-gap: 0.625rem;
+  --header-bar: 3.5rem;
+  --header-height: calc(var(--header-gap) + var(--header-bar));
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-gap: 1rem;
+    --header-bar: 4.5rem;
+  }
 }
 
 @theme inline {
@@ -11,10 +24,107 @@
   --font-sans: var(--font-open-sans);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-open-sans), sans-serif;
+/* Palette sampled from the logo: the ink of its lettering and the three
+   blocks that hold the letters G, R and U. */
+@theme {
+  --color-ink: #2b1a52;
+  --color-ink-soft: #5d5672;
+  --color-mist: #f7f6fa;
+  --color-block-g: #54d1c3;
+  --color-block-r: #fdc13c;
+  --color-block-u: #fc6339;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 900ms var(--ease-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+}
+
+@layer base {
+  /* Fields and anchors scrolled into view stop below the header. */
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-open-sans), sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-block-r);
+    color: var(--color-ink);
+  }
+}
+
+/* Main action (hero link and form button). The hover tint is a layer that
+   fades in, so only opacity and scale are animated. */
+@utility button-main {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: var(--color-block-r);
+  color: var(--color-ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: scale 300ms var(--ease-soft);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(255 255 255 / 0.32);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-soft);
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &:active {
+    scale: 0.98;
+  }
+}
+
+/* Text link whose underline is drawn from left to right. It also reacts to a
+   parent marked as "group". */
+@utility link-line {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.1875rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--line-color, var(--color-block-g));
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 450ms var(--ease-soft);
+  }
+
+  &:hover::after,
+  :is(.group:hover, .group:focus-visible) &::after {
+    scale: 1 1;
+  }
 }
 
 /* Respect the OS "reduce motion" setting: every state change still happens,
@@ -24,8 +134,10 @@ body {
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }

@@ -23,7 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es" className={`${openSans.className} ${openSans.variable}`}>
       <body className="min-h-screen flex flex-col relative">
         <Header />
-        <main className="flex-1 w-full m-0 p-0">{children}</main>
+        {/* Pages start under the floating header; each one adds its own top padding. */}
+        <main className="flex-1 w-full -mt-(--header-height)">{children}</main>
         <Footer />
         <Wapp />
       </body>
