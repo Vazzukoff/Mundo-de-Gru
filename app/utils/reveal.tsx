@@ -7,40 +7,36 @@ import { useCallback, useState, type HTMLAttributes, type ReactNode } from "reac
 // The "before" classes are motion-safe: when the OS asks to reduce motion,
 // the element starts in its final state, so nothing moves when it enters.
 const VARIANTS = {
-  fromAbove: ["motion-safe:opacity-0 motion-safe:-translate-y-8", "opacity-100 translate-y-0"],
-  fromBelow: ["motion-safe:opacity-0 motion-safe:translate-y-8", "opacity-100 translate-y-0"],
-  fromFarBelow: ["motion-safe:opacity-0 motion-safe:translate-y-12", "opacity-100 translate-y-0"],
-  fromLeft: ["motion-safe:opacity-0 motion-safe:-translate-x-8", "opacity-100 translate-x-0"],
-  fromRight: ["motion-safe:opacity-0 motion-safe:translate-x-8", "opacity-100 translate-x-0"],
-  divider: ["motion-safe:opacity-0 motion-safe:scale-x-0", "opacity-100 scale-x-100"],
+  rise: ["motion-safe:opacity-0 motion-safe:translate-y-6", "opacity-100 translate-y-0"],
+  settle: ["motion-safe:opacity-0 motion-safe:scale-[0.97]", "opacity-100 scale-100"],
 } as const;
 
-// Same trigger the sections always used: as soon as the element reaches the
-// viewport, ignoring its bottom 50px.
+// Fires as soon as the element reaches the viewport, ignoring its bottom 50px.
 const OBSERVER_OPTIONS: IntersectionObserverInit = {
   threshold: 0.1,
   rootMargin: "0px 0px -50px 0px",
 };
 
 type RevealProps = Omit<HTMLAttributes<HTMLElement>, "className" | "children"> & {
-  as?: "article" | "div" | "h2" | "p";
-  variant: keyof typeof VARIANTS;
+  as?: "article" | "div" | "header";
+  variant?: keyof typeof VARIANTS;
   /** Milliseconds between entering the viewport and starting the animation. */
-  delay: number;
-  className: string;
+  delay?: number;
+  className?: string;
   children?: ReactNode;
 };
 
 /**
  * Renders `as` with `className` and animates it in the first time it scrolls
- * into view. The only client-side piece of the sections, which stay Server
- * Components: one observer per element, released after it fires.
+ * into view (children can follow it through data-entered). The only
+ * client-side piece of the sections, which stay Server Components: one
+ * observer per element, released after it fires.
  */
 export default function Reveal({
   as: Tag = "div",
-  variant,
-  delay,
-  className,
+  variant = "rise",
+  delay = 0,
+  className = "",
   children,
   ...rest
 }: RevealProps) {
@@ -72,7 +68,8 @@ export default function Reveal({
     <Tag
       ref={observe}
       {...rest}
-      className={`${className} transition-all duration-700 ${entered ? after : before}`}
+      data-entered={entered || undefined}
+      className={`${className} transition-[opacity,translate,scale] duration-900 ease-soft ${entered ? after : before}`}
     >
       {children}
     </Tag>

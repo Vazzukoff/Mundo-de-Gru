@@ -20,68 +20,58 @@ export default function ContactForm({
   onChange,
 }: ContactFormProps) {
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-cyan-100 to-transparent rounded-bl-full opacity-50"></div>
+    <div className="rounded-3xl bg-white p-6 sm:p-8 lg:p-10">
+      <h2 className="text-3xl font-bold tracking-[-0.02em] text-ink">¡Ven a conocernos!</h2>
+      <p className="mt-3 leading-relaxed text-pretty text-ink-soft">
+        Agenda tu visita guiada y descubre nuestro nido lleno de juegos, colores y aprendizajes
+      </p>
 
-      <div className="relative z-10">
-        <h2 className="text-3xl font-bold text-gray-800 mb-2">¡Ven a conocernos!</h2>
-        <div className="w-16 h-1 bg-gradient-to-r from-cyan-500 to-amber-400 mb-4 rounded-full"></div>
-        <p className="mb-8 text-gray-600 font-medium leading-relaxed">
-          Agenda tu visita guiada y descubre nuestro nido lleno de juegos, colores y aprendizajes
-        </p>
+      <form className="mt-8 space-y-5" onSubmit={onSubmit}>
+        <FormInput
+          label="Nombre del adulto"
+          id="name"
+          type="text"
+          value={formData.name}
+          onChange={onChange}
+          placeholder="¿Cómo te llamas?"
+          error={errors.name}
+        />
 
-        <form className="space-y-6" onSubmit={onSubmit}>
-          <FormInput
-            label="Nombre del adulto"
-            id="name"
-            type="text"
-            value={formData.name}
-            onChange={onChange}
-            placeholder="¿Cómo te llamas?"
-            error={errors.name}
-          />
+        <FormInput
+          label="Correo Electrónico"
+          id="email"
+          type="email"
+          value={formData.email}
+          onChange={onChange}
+          placeholder="nombre@email.com"
+          error={errors.email}
+        />
 
-          <FormInput
-            label="Correo Electrónico"
-            id="email"
-            type="email"
-            value={formData.email}
-            onChange={onChange}
-            placeholder="nombre@email.com"
-            error={errors.email}
-          />
+        <FormInput
+          label="Número telefónico"
+          id="phone"
+          type="text"
+          value={formData.phone}
+          onChange={onChange}
+          placeholder="¿Cuál es tu número?"
+          error={errors.phone}
+        />
 
-          <FormInput
-            label="Número telefónico"
-            id="phone"
-            type="text"
-            value={formData.phone}
-            onChange={onChange}
-            placeholder="¿Cuál es tu número?"
-            error={errors.phone}
-          />
+        <FormTextarea
+          label="Mensaje o consulta"
+          id="message"
+          value={formData.message}
+          onChange={onChange}
+          placeholder="¿Hay algo que quieras preguntarnos?"
+          error={errors.message}
+        />
 
-          <FormTextarea
-            label="Mensaje o consulta"
-            id="message"
-            value={formData.message}
-            onChange={onChange}
-            placeholder="¿Hay algo que quieras preguntarnos?"
-            error={errors.message}
-          />
+        <button type="submit" className="button-main h-14 w-full px-6">
+          <span className="relative">Enviar mensaje</span>
+        </button>
 
-          <button
-            type="submit"
-            className="w-full bg-gradient-to-r from-cyan-500 to-amber-400 hover:from-cyan-600 
-                      hover:to-amber-500 text-white font-bold py-4 px-6 rounded-lg transition-all 
-                      duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
-          >
-            Enviar mensaje
-          </button>
-
-          <StatusMessage status={status} />
-        </form>
-      </div>
+        <StatusMessage status={status} />
+      </form>
     </div>
   );
 }

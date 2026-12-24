@@ -7,7 +7,7 @@ type StatusMessageProps = {
 export default function StatusMessage ({ status }: StatusMessageProps) {
   if (status === 'success') {
     return (
-      <div role="status" className="bg-green-50 border border-green-200 text-green-800 rounded-lg px-4 py-3 font-medium">
+      <div role="status" className="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3">
         ¡Mensaje enviado correctamente! Nos pondremos en contacto contigo pronto.
       </div>
     );
@@ -15,7 +15,7 @@ export default function StatusMessage ({ status }: StatusMessageProps) {
 
   if (status === 'error') {
     return (
-      <div role="alert" className="bg-red-50 border border-red-200 text-red-800 rounded-lg px-4 py-3 font-medium">
+      <div role="alert" className="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3">
         Hubo un error al enviar el mensaje. Por favor, intenta nuevamente.
       </div>
     );

@@ -3,20 +3,20 @@ import { FaSquareInstagram } from "react-icons/fa6";
 
 export default function SocialMedia() {
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6 pb-3 border-b-2 border-amber-400 inline-block">
+    <div className="rounded-3xl bg-white p-6 sm:p-8">
+      <h2 className="text-2xl font-bold tracking-[-0.01em] text-ink">
         Nuestras redes sociales
       </h2>
-      <ul className="space-y-4">
+      <ul className="mt-6 space-y-4">
         <li>
           <a
             href="https://www.instagram.com/nidoelmundodegru"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 text-gray-600 hover:text-cyan-500 transition-colors group"
+            className="group inline-flex items-center gap-4 text-ink-soft"
           >
-            <FaSquareInstagram className="text-2xl group-hover:scale-110 transition-transform" aria-hidden="true" />
-            <span className="font-medium">Instagram</span>
+            <FaSquareInstagram className="text-2xl text-ink" aria-hidden="true" />
+            <span className="link-line">Instagram</span>
           </a>
         </li>
         <li>
@@ -24,10 +24,10 @@ export default function SocialMedia() {
             href="https://www.facebook.com/nidoelmundodegru"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 text-gray-600 hover:text-cyan-500 transition-colors group"
+            className="group inline-flex items-center gap-4 text-ink-soft"
           >
-            <FaFacebook className="text-2xl group-hover:scale-110 transition-transform" aria-hidden="true" />
-            <span className="font-medium">Facebook</span>
+            <FaFacebook className="text-2xl text-ink" aria-hidden="true" />
+            <span className="link-line">Facebook</span>
           </a>
         </li>
         <li>
@@ -35,10 +35,10 @@ export default function SocialMedia() {
             href="https://www.tiktok.com/@nidoelmundodegru_"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 text-gray-600 hover:text-cyan-500 transition-colors group"
+            className="group inline-flex items-center gap-4 text-ink-soft"
           >
-            <FaTiktok className="text-2xl group-hover:scale-110 transition-transform" aria-hidden="true" />
-            <span className="font-medium">TikTok</span>
+            <FaTiktok className="text-2xl text-ink" aria-hidden="true" />
+            <span className="link-line">TikTok</span>
           </a>
         </li>
       </ul>

@@ -2,14 +2,12 @@ import GoogleMapsComponent from "@/utils/google-maps";
 
 export default function MapSection () {
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6 pb-3 border-b-2 border-cyan-500 inline-block">
+    <div className="rounded-3xl bg-white p-6 sm:p-8">
+      <h2 className="text-2xl font-bold tracking-[-0.01em] text-ink">
         Encuéntranos
       </h2>
-      <div className="w-full max-w-full">
-        <div className="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center">
-          <GoogleMapsComponent />
-        </div>
+      <div className="mt-6">
+        <GoogleMapsComponent />
       </div>
     </div>
   );

@@ -10,16 +10,10 @@ type FormInputProps = {
   error?: string;
 };
 
-const FOCUS_RING_COLORS: Record<FormInputProps['id'], string> = {
-  name: 'focus:ring-cyan-500',
-  email: 'focus:ring-amber-400',
-  phone: 'focus:ring-cyan-500'
-};
-
 export default function FormInput ({ label, id, type = "text", value, onChange, placeholder, error }: FormInputProps) {
   return (
     <div>
-      <label className="block text-sm font-semibold text-gray-700 mb-2" htmlFor={id}>
+      <label className="block text-sm font-semibold text-ink mb-2" htmlFor={id}>
         {label}
       </label>
       <input
@@ -28,14 +22,12 @@ export default function FormInput ({ label, id, type = "text", value, onChange, 
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className={`w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none 
-                  focus:ring-2 ${FOCUS_RING_COLORS[id]} focus:border-transparent transition-all 
-                  shadow-sm hover:shadow-md font-medium`}
+        className="h-13 w-full rounded-xl border border-ink/20 bg-white px-4 text-ink placeholder:text-ink-soft/80 focus:border-ink focus:outline-none focus:ring-4 focus:ring-block-g/35 aria-invalid:border-red-600"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         required
       />
-      {error && <p id={`${id}-error`} className="text-red-500 text-sm mt-1 font-medium">{error}</p>}
+      {error && <p id={`${id}-error`} className="mt-1.5 text-sm text-red-700">{error}</p>}
     </div>
   );
 }

@@ -12,7 +12,7 @@ type FormTextareaProps = {
 export default function FormTextarea({ label, id, value, onChange, placeholder, error }: FormTextareaProps) {
   return (
     <div>
-      <label className="block text-sm font-semibold text-gray-700 mb-2" htmlFor={id}>
+      <label className="block text-sm font-semibold text-ink mb-2" htmlFor={id}>
         {label}
       </label>
       <textarea
@@ -20,14 +20,12 @@ export default function FormTextarea({ label, id, value, onChange, placeholder, 
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="w-full px-4 py-3 border border-gray-200 rounded-lg h-32 resize-none 
-                  focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent 
-                  transition-all shadow-sm hover:shadow-md font-medium"
+        className="block h-36 w-full resize-none py-3 rounded-xl border border-ink/20 bg-white px-4 text-ink placeholder:text-ink-soft/80 focus:border-ink focus:outline-none focus:ring-4 focus:ring-block-g/35 aria-invalid:border-red-600"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         required
       ></textarea>
-      {error && <p id={`${id}-error`} className="text-red-500 text-sm mt-1 font-medium">{error}</p>}
+      {error && <p id={`${id}-error`} className="mt-1.5 text-sm text-red-700">{error}</p>}
     </div>
   );
 }
